@@ -12,7 +12,7 @@ export default {
   person: {
     name: "Russell Jeung",
     chineseName: "張華耀",
-    years: "TODO",
+    years: "Birth year not published",
     role: "Professor of Asian American studies at San Francisco State",
     affiliation: "Co-founder of Stop AAPI Hate",
     motivation: "Documenting and stopping anti-Asian racism during the COVID-19 pandemic",

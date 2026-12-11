@@ -65,7 +65,7 @@ export function renderSources(el: HTMLElement) {
     </section>
     <section class="mt-6 max-w-prose">
       <h2 class="text-xl font-semibold">How items were chosen</h2>
-      <p class="mt-1 text-muted">TODO: explain how you picked the ${turningPoints.length} turning points, the facts and the figures.</p>
+      <p class="mt-1">The ${turningPoints.length} turning points follow the chapters of <em>Chinese Americans and the Making of American History</em> (Foundations and Futures): moments when a law, a court case or a public event changed where Chinese Americans stood politically. For each one, the People tab shows three Chinese Americans of the time: the person most affected, someone who fought back and someone from the next generation. Every law and event named in a Political Shaping essay also appears on the map as a fact. The important figures are Chinese Americans whose political work, writing or activism shows how the community answered those turning points.</p>
       <h2 class="mt-4 text-xl font-semibold">About the map</h2>
       <p class="mt-1">State borders are today's. A state not yet admitted to the Union in the selected year is drawn as a territory, even where the real territory had different borders.</p>
       <h2 class="mt-4 text-xl font-semibold">Content note</h2>

@@ -14,7 +14,7 @@ export default {
     years: "1906–1950",
     role: "Journalist, poet and fiction writer",
     affiliation: "Wrote for the *San Francisco Examiner*, *Chicago Daily News*, *Fresno Bee* and the *Shanghai Herald*",
-    motivation: "TODO: from your research (her letters in *Unbound Spirit* are a good place to look)",
+    motivation: "An ambitious writer making a career as a journalist while \"living between the two cultures of China and the United States,\" as her letters show",
     sources: [
       { title: "Flora Belle Jan, Wikipedia", url: "https://en.wikipedia.org/wiki/Flora_Belle_Jan" },
       { title: "Unbound Spirit: Letters of Flora Belle Jan, University of Illinois Press", url: "https://www.press.uillinois.edu/books/?id=c033803" },

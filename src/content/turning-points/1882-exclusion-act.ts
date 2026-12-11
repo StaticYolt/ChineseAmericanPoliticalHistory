@@ -28,7 +28,7 @@ During exclusion, Chinese Americans' political identity was consistently shown a
     {
       group: 'most-affected',
       name: "Chae Chan Ping",
-      years: "TODO",
+      years: "Dates unknown; in San Francisco 1875–1887",
       role: "San Francisco laborer stranded by the Scott Act (1888) after a visit to China, despite holding a return certificate",
       summary: `
 He was a laborer who lived and worked in San Francisco for about twelve years.

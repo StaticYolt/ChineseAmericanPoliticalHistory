@@ -11,12 +11,13 @@ export default {
   ],
   person: {
     name: "Judy Chu",
-    years: "TODO",
+    years: "Born 1953",
     role: "US Representative from California",
     affiliation: "Democratic Party; chair of the Congressional Asian Pacific American Caucus (2011–2025)",
-    motivation: "TODO",
+    motivation: "An anti-immigrant, English-only movement in Monterey Park in the 1980s, including a push for English-only library books, made her run for the city council \"to bring people together to show that diversity was an important value for all of us\"",
     sources: [
       { title: "Full Biography, Congresswoman Judy Chu", url: "https://chu.house.gov/about/full-biography" },
+      { title: "Representative Judy Chu, Spectrum News", url: "https://spectrumlocalnews.com/la-west/in-focus/2024/05/06/representative-judy-chu" },
     ],
   },
   impact: [

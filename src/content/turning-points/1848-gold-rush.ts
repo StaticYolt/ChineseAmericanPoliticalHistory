@@ -49,7 +49,7 @@ His case shows how little legal protection Chinese miners had: the people who sa
     {
       group: 'fought-back',
       name: "Norman Asing",
-      years: "TODO",
+      years: "Dates unknown; active 1852",
       role: "San Francisco restaurant owner and community leader",
       summary: `
 He was a San Francisco restaurant owner and community leader who described himself as a naturalized citizen.

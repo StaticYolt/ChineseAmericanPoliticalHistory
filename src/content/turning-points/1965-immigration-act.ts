@@ -28,7 +28,7 @@ Growth also brought backlash. In the 1980s Monterey Park, a Los Angeles suburb, 
     {
       group: 'most-affected',
       name: "Kam Wai Lau",
-      years: "TODO",
+      years: "Dates unknown; active 1970",
       role: "Immigrant parent in San Francisco whose 1970 visit to a legal aid office began *Lau v. Nichols*",
       summary: `
 She was a working immigrant mother in San Francisco's Chinatown.
