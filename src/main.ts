@@ -6,7 +6,7 @@ import { createOverlay, renderOverlay } from './overlay';
 import { createSlider, stop, updateSlider } from './slider';
 import { setState, startRouting, state, subscribe, type AppState } from './state';
 import { DEFAULT_TAB, type MapItem } from './types';
-import { renderArgumentLinks, renderList, renderSources } from './views';
+import { renderClosingLinks, renderList, renderSources } from './views';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -40,10 +40,10 @@ createOverlay($('overlay'), {
 
 renderList($('list'));
 renderSources($('sources'));
-renderArgumentLinks($('argument-links'));
+renderClosingLinks($('closing-links'));
 
 function render(s: AppState, prev: AppState) {
-  for (const view of ['map', 'list', 'argument', 'sources'] as const) {
+  for (const view of ['map', 'list', 'closing', 'sources'] as const) {
     $(`view-${view}`).hidden = s.view !== view;
   }
   document.querySelectorAll<HTMLAnchorElement>('.nav-link').forEach((a) => {

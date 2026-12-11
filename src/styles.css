@@ -3,46 +3,92 @@
 /* Colors and font. Change these and every Tailwind class that uses them follows
    (bg-paper, text-ink, text-muted, border-rule, bg-tp ...). */
 @theme {
-  --color-paper: #eef1f3;   /* page background */
-  --color-land: #dde3e7;    /* states */
-  --color-ink: #1c2430;     /* text, fact dots, figure rings */
-  --color-muted: #5b6573;   /* secondary text */
-  --color-rule: #cfd6dc;    /* borders */
-  --color-tp: #c2362b;      /* turning points: the only strong color */
-  --color-focus: #2563eb;   /* keyboard focus */
+  /* Blue-and-white porcelain: glaze white, cobalt, and one vermilion accent. */
+  --color-paper: #f6f6f1;   /* page background: porcelain glaze */
+  --color-land: #d2dcef;    /* states: pale cobalt wash */
+  --color-ink: #13265c;     /* text and markers: deep cobalt */
+  --color-cobalt: #1f4aa8;  /* primary: links, buttons, the current era */
+  --color-muted: #4a5679;   /* secondary text */
+  --color-rule: #c6d0e6;    /* borders */
+  --color-tp: #b3261e;      /* turning points: vermilion, like the red 中 tile */
+  --color-focus: #1f4aa8;   /* keyboard focus */
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti TC", "Noto Serif TC", Georgia, serif;
 }
 
 :root {
   color-scheme: light;
-  --thumb: 20px; /* slider thumb width; the ticks and era bands line up with it */
+  --thumb: 22px; /* slider thumb width; the ticks and era bands line up with it */
+  --glaze: #fbfbf8; /* raised surfaces: cards, panels, tiles */
+  /* Plate rim: a thin cobalt line, a band of glaze, a second line. */
+  --rim: inset 0 0 0 1px var(--color-cobalt), inset 0 0 0 4px var(--glaze), inset 0 0 0 5px rgb(31 74 168 / 0.45);
+  --lift: 0 1px 2px rgb(19 38 92 / 0.08), 0 8px 24px rgb(19 38 92 / 0.08);
 }
+
+body { background: var(--color-paper); }
 
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-a { text-decoration: underline; text-underline-offset: 0.2em; }
-header a, .nav-link { text-decoration: none; }
-.nav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+h1, h2, .display { font-family: var(--font-serif); letter-spacing: -0.01em; }
+
+a { color: var(--color-cobalt); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: rgb(31 74 168 / 0.45); }
+a:hover { text-decoration-color: currentColor; }
+
+/* ---------- App header ---------- */
+
+.site-header { background: var(--glaze); }
+.site-header a { text-decoration: none; color: var(--color-ink); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; }
+
+/* A mahjong tile: glaze face, a cobalt back showing along the bottom edge. */
+.tile {
+  display: inline-grid;
+  place-items: center;
+  background: var(--glaze);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--color-cobalt);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1;
+}
+.logo-tile { width: 26px; height: 34px; font-size: 18px; color: var(--color-tp); }
+
+.nav-link { display: inline-block; padding: 6px 2px; color: var(--color-muted) !important; border-bottom: 2px solid transparent; }
+.nav-link:hover { color: var(--color-ink) !important; }
+.nav-link[aria-current="page"] { color: var(--color-ink) !important; font-weight: 600; border-bottom-color: var(--color-tp); }
+
+/* Key-fret band, the border pattern on the rim of blue-and-white porcelain. */
+.fret {
+  height: 12px;
+  background-color: var(--glaze);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M0 1H12M0 11H12M9 11V4H3V8H6' fill='none' stroke='%231f4aa8' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  border-bottom: 1px solid var(--color-rule);
+}
 
 /* Keep the map short enough that the slider stays on screen on a laptop. */
-.map-width { max-width: min(100%, calc((100vh - 340px) * 975 / 610)); min-width: min(100%, 640px); }
+.map-width { max-width: min(100%, calc((100vh - 360px) * 975 / 610)); min-width: min(100%, 640px); }
 
 /* ---------- Map ---------- */
 
+.porcelain { background: var(--glaze); border-radius: 14px; box-shadow: var(--rim), var(--lift); }
+
 .state { fill: var(--color-land); stroke: none; transition: fill 0.2s; }
-.state.is-territory { fill: #f4f6f7; }
-.borders { fill: none; stroke: #fff; stroke-width: 1; stroke-linejoin: round; }
-.state.is-territory { stroke: #9aa5ae; stroke-width: 0.8; stroke-dasharray: 3 3; }
+.state.is-territory { fill: #f1f3f8; }
+.borders { fill: none; stroke: var(--glaze); stroke-width: 1.2; stroke-linejoin: round; }
+.state.is-territory { stroke: #8e9bbd; stroke-width: 0.8; stroke-dasharray: 3 3; }
 
 /* Markers: every marker is a 28px button (easy to click and tap) holding a
-   shape. Turning points are the biggest, then figures, then facts. */
+   mahjong symbol. Turning points are a red 中 tile, figures the "one dot"
+   pip, facts a single dot from the dots suit. */
 .marker {
   position: absolute;
   width: 28px;
-  height: 28px;
+  height: 30px;
   translate: -50% -50%;
   display: grid;
   place-items: center;
@@ -54,27 +100,49 @@ header a, .nav-link { text-decoration: none; }
 .marker[data-type="figure"] { z-index: 2; }
 .marker[data-type="turning-point"] { z-index: 3; }
 .marker:hover, .marker:focus-visible, .marker.is-selected { z-index: 5; }
+.marker:hover > .marker-shape { translate: 0 -2px; }
+.marker-shape { display: block; transition: translate 0.12s; }
 
-.marker-shape { display: block; }
-[data-type="turning-point"] > .marker-shape { width: 20px; height: 20px; background: var(--color-tp); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--color-tp); }
+[data-type="turning-point"] > .marker-shape {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 25px;
+  background: var(--glaze);
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 var(--color-cobalt), 0 3px 6px rgb(19 38 92 / 0.25);
+  color: var(--color-tp);
+  font: 700 14px/1 var(--font-serif);
+}
+[data-type="turning-point"] > .marker-shape::before { content: "中"; }
 [data-type="turning-point"][data-state="past"] > .marker-shape,
-.legend[data-past] > .marker-shape { width: 14px; height: 14px; background: #fff; border: 2px solid var(--color-muted); box-shadow: none; }
-[data-type="figure"] > .marker-shape { width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--color-ink); }
-[data-type="fact"] > .marker-shape { width: 9px; height: 9px; border-radius: 50%; background: var(--color-ink); box-shadow: 0 0 0 2px #fff; }
+.legend[data-past] > .marker-shape { width: 15px; height: 20px; font-size: 11px; color: #6f7ea6; box-shadow: 0 2px 0 #6f7ea6; }
 
-.marker.is-selected > .marker-shape { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+[data-type="figure"] > .marker-shape {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-cobalt);
+  background: radial-gradient(circle, var(--color-cobalt) 0 2.6px, var(--glaze) 3.2px);
+  box-shadow: 0 0 0 2px var(--glaze), 0 1px 4px rgb(19 38 92 / 0.3);
+}
+[data-type="fact"] > .marker-shape { width: 9px; height: 9px; border-radius: 50%; background: var(--color-cobalt); box-shadow: 0 0 0 2px var(--glaze); }
+
+.marker.is-selected > .marker-shape { outline: 3px solid var(--color-tp); outline-offset: 2px; }
 
 .marker-label {
   position: absolute;
-  bottom: calc(100% + 2px);
+  bottom: calc(100% + 4px);
   left: 50%;
   translate: -50% 0;
   white-space: nowrap;
   background: var(--color-ink);
   color: #fff;
   font-size: 0.8rem;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  box-shadow: var(--lift);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.12s;
@@ -84,7 +152,7 @@ header a, .nav-link { text-decoration: none; }
 /* Legend and list view reuse the marker shapes. */
 .legend { display: inline-flex; align-items: center; gap: 8px; }
 .static-shape { flex: none; }
-.territory-swatch { width: 18px; height: 12px; background: #f4f6f7; border: 1px dashed #9aa5ae; }
+.territory-swatch { width: 18px; height: 12px; background: #f1f3f8; border: 1px dashed #8e9bbd; }
 
 /* ---------- Slider ---------- */
 
@@ -94,36 +162,40 @@ header a, .nav-link { text-decoration: none; }
   height: 100%;
   display: flex;
   align-items: center;
-  padding: 0 6px;
+  padding: 0 8px;
   font-size: 0.75rem;
-  background: var(--color-land);
-  border-right: 2px solid var(--color-paper);
+  background: var(--glaze);
+  border: 1px solid var(--color-rule);
+  border-right-width: 0;
   color: var(--color-ink);
   overflow: hidden;
   cursor: pointer;
+  transition: background 0.15s, color 0.15s;
 }
-.era-band:first-child { border-radius: 4px 0 0 4px; }
-.era-band:last-child { border-radius: 0 4px 4px 0; border-right: 0; }
-.era-band.is-current { background: var(--color-ink); color: #fff; }
+.era-band:hover { background: var(--color-land); }
+.era-band:first-child { border-radius: 6px 0 0 6px; }
+.era-band:last-child { border-radius: 0 6px 6px 0; border-right-width: 1px; }
+.era-band.is-current { background: var(--color-cobalt); border-color: var(--color-cobalt); color: #fff; font-weight: 600; }
 
 .year-range {
   appearance: none;
-  height: 28px;
+  height: 30px;
   background: transparent;
   cursor: pointer;
   display: block;
 }
 .year-range::-webkit-slider-runnable-track { height: 4px; background: var(--color-rule); border-radius: 2px; }
 .year-range::-moz-range-track { height: 4px; background: var(--color-rule); border-radius: 2px; }
+/* The thumb is a dots-suit pip. */
 .year-range::-webkit-slider-thumb {
   appearance: none;
   width: var(--thumb);
   height: var(--thumb);
   margin-top: calc(2px - var(--thumb) / 2);
   border-radius: 50%;
-  background: var(--color-ink);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 1px var(--color-ink);
+  background: radial-gradient(circle, var(--glaze) 0 3px, var(--color-cobalt) 3.5px);
+  border: 3px solid var(--glaze);
+  box-shadow: 0 0 0 1.5px var(--color-cobalt), 0 2px 6px rgb(19 38 92 / 0.3);
   position: relative;
   z-index: 2;
 }
@@ -131,54 +203,63 @@ header a, .nav-link { text-decoration: none; }
   width: var(--thumb);
   height: var(--thumb);
   border-radius: 50%;
-  background: var(--color-ink);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 1px var(--color-ink);
+  background: radial-gradient(circle, var(--glaze) 0 3px, var(--color-cobalt) 3.5px);
+  border: 3px solid var(--glaze);
+  box-shadow: 0 0 0 1.5px var(--color-cobalt), 0 2px 6px rgb(19 38 92 / 0.3);
 }
 .tick {
   position: absolute;
-  width: 3px;
+  width: 4px;
   height: 14px;
   translate: -50% -50%;
   background: var(--color-tp);
-  border-radius: 1px;
+  border-radius: 2px;
 }
 
+/* Buttons are tiles: they sit on a cobalt edge and press down when clicked. */
 .ctrl {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 38px;
+  padding: 0 14px;
   border: 1px solid var(--color-rule);
-  border-radius: 6px;
-  background: #fff;
+  border-radius: 8px;
+  background: var(--glaze);
+  color: var(--color-ink);
   font-size: 0.9rem;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 0 2px 0 var(--color-rule);
+  transition: translate 0.08s, box-shadow 0.08s, border-color 0.15s;
 }
-.ctrl:hover:not(:disabled) { border-color: var(--color-ink); }
+.ctrl:hover:not(:disabled) { border-color: var(--color-cobalt); box-shadow: 0 2px 0 var(--color-cobalt); }
+.ctrl:active:not(:disabled) { translate: 0 2px; box-shadow: 0 0 0 var(--color-cobalt); }
 .ctrl:disabled { opacity: 0.45; cursor: not-allowed; }
-.ctrl-primary { background: var(--color-ink); color: #fff; border-color: var(--color-ink); padding: 0 18px; min-height: 42px; font-weight: 600; }
+.ctrl-primary { background: var(--color-cobalt); color: #fff; border-color: var(--color-cobalt); box-shadow: 0 3px 0 var(--color-ink); padding: 0 20px; min-height: 44px; font-weight: 600; }
+.ctrl-primary:hover:not(:disabled) { box-shadow: 0 3px 0 var(--color-ink); background: #2554bd; }
 
 /* ---------- Overlay ---------- */
 
-/* Desktop: a panel over the right side of the map. */
+/* Desktop: a panel over the map. */
 .overlay {
   position: absolute;
   top: 12px;
   right: 12px;
   bottom: 12px;
   left: 12px;
-  background: #fff;
+  background: var(--glaze);
   border: 1px solid var(--color-rule);
-  border-radius: 10px;
-  box-shadow: 0 8px 30px rgb(28 36 48 / 0.18);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgb(19 38 92 / 0.22);
   z-index: 20;
   overflow: hidden;
 }
 .overlay[hidden] { display: none; }
+.overlay header { background: #fff; }
+.overlay #overlay-title { font-family: var(--font-serif); font-size: 1.4rem; }
 
 /* Phone: a sheet that slides up from the bottom of the screen. */
 @media (max-width: 767px) {
@@ -190,42 +271,49 @@ header a, .nav-link { text-decoration: none; }
     bottom: 0;
     width: auto;
     height: 72vh;
-    border-radius: 14px 14px 0 0;
+    border-radius: 16px 16px 0 0;
     animation: sheet-up 0.22s ease-out;
   }
 }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0.6; } }
 
-/* Bookmark tabs on the right edge of the overlay. */
+/* Bookmark tabs on the right edge of the overlay, shaped like tiles on edge. */
 .bookmarks {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding: 56px 0 0;
   background: var(--color-paper);
   border-left: 1px solid var(--color-rule);
 }
 .bookmark {
   writing-mode: vertical-rl;
-  padding: 14px 8px;
+  padding: 14px 9px;
   font-size: 0.85rem;
   color: var(--color-muted);
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
   margin-left: -1px;
   border: 1px solid transparent;
   border-left: 0;
   cursor: pointer;
 }
-.bookmark:hover { color: var(--color-ink); }
+.bookmark:hover { color: var(--color-ink); background: var(--glaze); }
+.bookmark-link { text-decoration: none; color: var(--color-muted); }
+/* External links with ↗: underline the words, not the arrow. */
+.ext-link { text-decoration: none; }
+.ext-link-text { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: rgb(31 74 168 / 0.45); }
+.ext-link:hover .ext-link-text { text-decoration-color: currentColor; }
+.bookmark-link .underline { text-underline-offset: 0.25em; }
 .bookmark[aria-selected="true"] {
   background: #fff;
   color: var(--color-ink);
   font-weight: 600;
   border-color: var(--color-rule);
-  box-shadow: inset 3px 0 0 var(--color-tp);
+  box-shadow: inset 3px 0 0 var(--color-tp), 2px 0 0 var(--color-rule);
 }
 
-.card { border: 1px solid var(--color-rule); border-radius: 8px; padding: 14px; margin-top: 12px; }
+.card { background: #fff; border: 1px solid var(--color-rule); border-radius: 10px; padding: 16px; margin-top: 14px; box-shadow: 0 1px 0 var(--color-rule); }
+.person-group { margin: 0 0 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-tp); }
 .initials {
   display: grid;
   place-items: center;
@@ -234,19 +322,43 @@ header a, .nav-link { text-decoration: none; }
   flex: none;
   border-radius: 50%;
   background: var(--color-land);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
   font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px var(--color-cobalt), inset 0 0 0 4px var(--color-land), inset 0 0 0 5px rgb(31 74 168 / 0.4);
 }
-.note { background: var(--color-paper); border-left: 3px solid var(--color-muted); padding: 8px 12px; font-size: 0.9rem; }
-.link { text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; text-align: left; }
+.note { background: var(--color-land); border-left: 3px solid var(--color-cobalt); border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 0.9rem; }
+.link { color: var(--color-cobalt); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; text-align: left; }
 
 /* Text from Markdown fields */
-.prose-body { line-height: 1.6; }
-.prose-body h2 { font-size: 1.3rem; font-weight: 600; margin: 1.5rem 0 0.4rem; }
-.prose-body h3 { font-weight: 600; margin: 1rem 0 0.25rem; }
+.prose-body { line-height: 1.65; }
+.prose-body h2 { font-size: 1.35rem; font-weight: 600; margin: 1.5rem 0 0.4rem; }
+.prose-body h3 { font-weight: 600; margin: 1rem 0 0.25rem; color: var(--color-ink); }
 .prose-body h3:first-child { margin-top: 0; }
-.prose-body p { margin: 0 0 0.6rem; }
+.prose-body p { margin: 0 0 0.7rem; }
 .prose-body ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 0.6rem; }
 .sources { list-style: disc; padding-left: 1.25rem; }
+
+/* Political Shaping essay */
+.essay { max-width: 66ch; }
+.essay p { margin: 0 0 1.05rem; line-height: 1.75; }
+.essay-heading { font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-cobalt); margin-bottom: 0.6rem !important; }
+.essay .lede {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  padding: 2px 0 14px;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.essay .topic { font-weight: 650; color: var(--color-ink); }
+.essay-more { max-width: 66ch; margin-top: 1rem; }
+
+/* People cards: one point in their life per line */
+.person-story { max-width: 66ch; margin-top: 14px; }
+.person-story p { margin: 0 0 0.6rem !important; line-height: 1.7; }
+.sources li::marker, .prose-body li::marker { color: var(--color-cobalt); }
 
 /* ---------- List view ---------- */
 
@@ -256,10 +368,12 @@ header a, .nav-link { text-decoration: none; }
   gap: 14px;
   background: #fff;
   border: 1px solid var(--color-rule);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 14px 16px;
+  box-shadow: 0 1px 0 var(--color-rule);
 }
-.list-row > .marker-shape { margin-top: 6px; }
+.list-row[data-type="turning-point"] { border-left: 4px solid var(--color-tp); }
+.list-row > .marker-shape { margin-top: 4px; }
 @media (max-width: 600px) {
   .list-row { flex-wrap: wrap; }
 }
@@ -268,12 +382,13 @@ header a, .nav-link { text-decoration: none; }
 
 .dialog {
   margin: auto;
-  border-radius: 12px;
-  background: #fff;
+  border-radius: 16px;
+  background: var(--glaze);
   color: var(--color-ink);
   width: calc(100% - 32px);
+  box-shadow: var(--rim), 0 24px 60px rgb(19 38 92 / 0.35);
 }
-.dialog::backdrop { background: rgb(28 36 48 / 0.55); }
+.dialog::backdrop { background: rgb(19 38 92 / 0.55); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

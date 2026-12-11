@@ -17,22 +17,28 @@ export interface Image {
   source: Source;
 }
 
+// the role a person plays in a turning point's People tab
+export type PersonGroup = 'most-affected' | 'fought-back' | 'next-generation';
+
 // one of the three representative Chinese Americans in a turning point
 export interface Person {
   name: string;
   chineseName?: string;      // traditional characters, if known
   years: string;             // e.g. "1858–1898"
   role: string;
-  affiliation: string;       // party, organization or side
-  motivation: string;
+  affiliation?: string;      // party, organization or side (figures only; see Figure.person)
+  motivation?: string;       // figures only
+  summary?: string;          // Markdown: who they were and why they matter, one point per line (blank line between)
+  learnMoreUrl?: string;     // external page about this person
   sources: [Source, ...Source[]];    // research on this person, at least one
   image?: Image;
+  group?: PersonGroup;       // group, summary and learnMoreUrl are required on turning points, see TurningPoint.people
 }
 
 export interface MediaItem extends Image {
   title: string;
   year: number;
-  context: string;           // what it shows and the stereotype or argument it pushed
+  caption: string;           // one sentence (Markdown): what it is, who made it, and what it shows
 }
 
 interface BaseItem {
@@ -48,15 +54,13 @@ interface BaseItem {
 export interface TurningPoint extends BaseItem {
   type: 'turning-point';
   era: EraId;
-  whatHappened: string;      // Markdown
-  whyItMatters: string;      // Markdown
-  people: [Person, Person, Person];   // exactly three
-  generations: {             // daily life, struggles and good things for each age group (Markdown)
-    children: string;
-    teens?: string;          // leave out when it isn't relevant
-    adults: string;
-    elderly: string;
-  };
+  politicalImpact: string;   // Markdown, shown in the Political Shaping tab
+  whatHappenedUrl: string;   // external page for the "What happened ↗" link
+  people: [                  // exactly three, in this order
+    Person & { group: 'most-affected'; summary: string; learnMoreUrl: string },
+    Person & { group: 'fought-back'; summary: string; learnMoreUrl: string },
+    Person & { group: 'next-generation'; summary: string; learnMoreUrl: string },
+  ];
   media: [MediaItem, ...MediaItem[]]; // at least one
 }
 
@@ -64,16 +68,16 @@ export interface Fact extends BaseItem { type: 'fact'; body: string; image?: Ima
 
 export interface Figure extends BaseItem {
   type: 'figure';
-  person: Person;
+  person: Person & { affiliation: string; motivation: string };
   impact: string[];
   turningPoints: string[];   // ids of related turning points
 }
 
 export type MapItem = TurningPoint | Fact | Figure;
 
-// bookmark tabs on the right edge of the overlay; 'story' opens first
-export type OverlayTab = 'story' | 'people' | 'generations' | 'media';
-export const DEFAULT_TAB: OverlayTab = 'story';
+// bookmark tabs on the right edge of the overlay; 'politics' opens first
+export type OverlayTab = 'politics' | 'people' | 'media';
+export const DEFAULT_TAB: OverlayTab = 'politics';
 
 export interface Era {
   id: EraId;

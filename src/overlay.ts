@@ -1,15 +1,21 @@
 // The overlay panel that opens when a marker is clicked.
-// Turning points get four bookmark tabs on the right edge (Story first);
+// Turning points get bookmarks on the right edge: three tabs (Political Shaping first)
+// plus a "What happened ↗" link out to the Foundations and Futures module;
 // fun facts and figures fit in a single panel.
 import { itemById, yearRange } from './content';
 import { eras } from './content/eras';
-import type { Fact, Figure, MapItem, MediaItem, OverlayTab, Person, Source, TurningPoint } from './types';
-import { asset, esc, md, typeLabel } from './util';
+import type { Fact, Figure, MapItem, MediaItem, OverlayTab, Person, PersonGroup, Source, TurningPoint } from './types';
+import { asset, esc, md, mdInline, typeLabel } from './util';
+
+const groupLabel: Record<PersonGroup, string> = {
+  'most-affected': 'Most affected',
+  'fought-back': 'Fought back',
+  'next-generation': 'Next generation',
+};
 
 const TABS: { id: OverlayTab; label: string }[] = [
-  { id: 'story', label: 'Story' },
+  { id: 'politics', label: 'Political Shaping' },
   { id: 'people', label: 'People' },
-  { id: 'generations', label: 'Generations' },
   { id: 'media', label: 'Media' },
 ];
 
@@ -48,6 +54,7 @@ export function renderOverlay(item: MapItem | null, tab: OverlayTab) {
   const body =
     item.type === 'turning-point' ? turningPointBody(item, tab) : item.type === 'fact' ? factBody(item) : figureBody(item);
 
+  const whatHappenedUrl = item.type === 'turning-point' ? item.whatHappenedUrl : '';
   panel.innerHTML = `
     <div class="flex h-full">
       <div class="flex min-w-0 flex-1 flex-col">
@@ -65,7 +72,7 @@ export function renderOverlay(item: MapItem | null, tab: OverlayTab) {
           ${body}
         </div>
       </div>
-      ${item.type === 'turning-point' ? bookmarks(tab) : ''}
+      ${item.type === 'turning-point' ? bookmarks(tab, whatHappenedUrl) : ''}
     </div>`;
 
   panel.querySelector('#overlay-close')!.addEventListener('click', () => callbacks.onClose());
@@ -99,13 +106,17 @@ export function renderOverlay(item: MapItem | null, tab: OverlayTab) {
   }
 }
 
-function bookmarks(active: OverlayTab): string {
+// "What happened ↗" sits second, after Political Shaping. It's a plain link, not a tab:
+// it takes a Tab keypress like any link, and arrow keys only move between the tabs (see TABS).
+function bookmarks(active: OverlayTab, whatHappenedUrl: string): string {
+  const tab = (t: (typeof TABS)[number]) =>
+    `<button type="button" role="tab" id="tab-${t.id}" data-tab="${t.id}"
+          aria-selected="${t.id === active}" tabindex="${t.id === active ? 0 : -1}" class="bookmark">${t.label}</button>`;
+  const link = `<a href="${esc(whatHappenedUrl)}" target="_blank" rel="noopener" class="bookmark bookmark-link"
+          aria-label="What happened (opens Foundations and Futures in a new tab)"><span class="underline">What happened</span> <span aria-hidden="true">↗</span></a>`;
   return `
     <div role="tablist" aria-orientation="vertical" aria-label="Sections" class="bookmarks">
-      ${TABS.map(
-        (t) => `<button type="button" role="tab" id="tab-${t.id}" data-tab="${t.id}"
-          aria-selected="${t.id === active}" tabindex="${t.id === active ? 0 : -1}" class="bookmark">${t.label}</button>`,
-      ).join('')}
+      ${tab(TABS[0])}${link}${TABS.slice(1).map(tab).join('')}
     </div>`;
 }
 
@@ -113,26 +124,16 @@ function bookmarks(active: OverlayTab): string {
 
 function turningPointBody(tp: TurningPoint, tab: OverlayTab): string {
   switch (tab) {
-    case 'story':
+    case 'politics':
       return `
-        <h3>What happened</h3>${md(tp.whatHappened)}
-        <h3>Why it's a turning point</h3>${md(tp.whyItMatters)}
+        <div class="essay">
+          <h3 class="essay-heading">How it shaped Chinese Americans politically</h3>
+          ${essay(tp.politicalImpact)}
+        </div>
+        <p class="essay-more">Read what happened: <a href="${esc(tp.whatHappenedUrl)}" target="_blank" rel="noopener" class="ext-link"><span class="ext-link-text">Foundations and Futures module</span> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
         ${sourceList('Sources', tp.sources)}`;
     case 'people':
-      return `<p class="text-muted">Three Chinese Americans whose lives show this moment.</p>${tp.people.map(personCard).join('')}`;
-    case 'generations': {
-      const g = tp.generations;
-      const rows: [string, string | undefined][] = [
-        ['Children', g.children],
-        ['Teenagers', g.teens],
-        ['Adults', g.adults],
-        ['Elderly', g.elderly],
-      ];
-      return rows
-        .filter(([, text]) => text)
-        .map(([label, text]) => `<section class="mb-4"><h3>${label}</h3>${md(text!)}</section>`)
-        .join('');
-    }
+      return `<p class="text-muted">Three Chinese Americans of this time: the person the law or politics targeted, the person who fought back, and the next generation.</p>${tp.people.map(personCard).join('')}`;
     case 'media':
       return `
         <p class="note">These images show how others portrayed Chinese Americans at the time. Some are racist; they're included as historical evidence.</p>
@@ -143,21 +144,24 @@ function turningPointBody(tp: TurningPoint, tab: OverlayTab): string {
 function personCard(p: Person): string {
   return `
     <article class="card">
+      ${p.group ? `<p class="person-group">${groupLabel[p.group]}</p>` : ''}
       <div class="flex gap-3">
-        ${
-          p.image
-            ? `<img src="${asset(p.image.src)}" alt="${esc(p.image.alt)}" class="size-16 shrink-0 rounded-full object-cover" loading="lazy">`
-            : `<span class="initials" aria-hidden="true">${esc(initials(p.name))}</span>`
-        }
+        ${p.image
+      ? `<img src="${asset(p.image.src)}" alt="${esc(p.image.alt)}" class="size-16 shrink-0 rounded-full object-cover" loading="lazy">`
+      : `<span class="initials" aria-hidden="true">${esc(initials(p.name))}</span>`
+    }
         <div class="min-w-0">
           <h3 class="!mt-0">${esc(p.name)}${p.chineseName ? ` <span class="font-normal text-muted" lang="zh-Hant">${esc(p.chineseName)}</span>` : ''}</h3>
-          <p class="text-sm text-muted">${esc(p.years)} · ${esc(p.role)}</p>
+          <p class="text-sm text-muted">${esc(p.years)} · ${mdInline(p.role)}</p>
         </div>
       </div>
-      <dl class="mt-3 grid gap-2 text-[0.95rem]">
-        <div><dt class="font-semibold">Political affiliation</dt><dd>${esc(p.affiliation)}</dd></div>
-        <div><dt class="font-semibold">Motivation</dt><dd>${esc(p.motivation)}</dd></div>
-      </dl>
+      ${p.summary ? personSummary(p.summary) : ''}
+      ${
+        p.learnMoreUrl
+          ? `<p class="mt-3"><a href="${esc(p.learnMoreUrl)}" target="_blank" rel="noopener" class="ext-link"
+              aria-label="Learn more about ${esc(p.name)} (opens in a new tab)"><span class="ext-link-text">Learn more about ${esc(p.name)}</span> <span aria-hidden="true">↗</span></a></p>`
+          : ''
+      }
       ${sourceList('Sources', p.sources, true)}
     </article>`;
 }
@@ -170,15 +174,11 @@ function mediaCard(m: MediaItem): string {
         <img src="${asset(m.src)}" alt="${esc(m.alt)}" class="w-full rounded bg-rule/40" loading="lazy">
       </button>
       <figcaption class="mt-2">
-        <p class="font-semibold">${esc(m.title)} <span class="font-normal text-muted">(${m.year})</span></p>
-        <p class="text-sm text-muted">${esc(m.credit)}</p>
-        <p class="mt-1">${esc(m.context)}</p>
-        <p class="mt-1 text-sm"><a href="${esc(m.source.url)}" target="_blank" rel="noopener">${esc(m.source.title)}</a> · ${rightsLabel[m.rights]}</p>
+        <p>${mdInline(m.caption)}</p>
+        <p class="mt-1 text-sm">Source: <a href="${esc(m.source.url)}" target="_blank" rel="noopener" class="break-all">${esc(m.source.url)}</a></p>
       </figcaption>
     </figure>`;
 }
-
-const rightsLabel = { 'public-domain': 'Public domain', 'fair-use': 'Used under fair use', licensed: 'Used with license' };
 
 // ---------- facts and figures ----------
 
@@ -194,26 +194,24 @@ function figureBody(f: Figure): string {
   const related = f.turningPoints.map((id) => itemById.get(id)).filter((x): x is MapItem => Boolean(x));
   return `
     <div class="flex gap-3">
-      ${
-        p.image
-          ? `<img src="${asset(p.image.src)}" alt="${esc(p.image.alt)}" class="size-20 shrink-0 rounded-full object-cover" loading="lazy">`
-          : `<span class="initials !size-20 !text-xl" aria-hidden="true">${esc(initials(p.name))}</span>`
-      }
+      ${p.image
+      ? `<img src="${asset(p.image.src)}" alt="${esc(p.image.alt)}" class="size-20 shrink-0 rounded-full object-cover" loading="lazy">`
+      : `<span class="initials !size-20 !text-xl" aria-hidden="true">${esc(initials(p.name))}</span>`
+    }
       <div>
         <p class="text-lg font-semibold">${esc(p.name)}${p.chineseName ? ` <span class="font-normal text-muted" lang="zh-Hant">${esc(p.chineseName)}</span>` : ''}</p>
-        <p class="text-sm text-muted">${esc(p.years)} · ${esc(p.role)}</p>
+        <p class="text-sm text-muted">${esc(p.years)} · ${mdInline(p.role)}</p>
       </div>
     </div>
     <dl class="mt-4 grid gap-2">
-      <div><dt class="font-semibold">Political affiliation</dt><dd>${esc(p.affiliation)}</dd></div>
-      <div><dt class="font-semibold">Motivation</dt><dd>${esc(p.motivation)}</dd></div>
+      <div><dt class="font-semibold">Political affiliation</dt><dd>${mdInline(p.affiliation)}</dd></div>
+      <div><dt class="font-semibold">Motivation</dt><dd>${mdInline(p.motivation)}</dd></div>
     </dl>
     <h3>Main impact</h3>
     <ul>${f.impact.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-    ${
-      related.length
-        ? `<h3>Appears in</h3><ul>${related.map((r) => `<li><button type="button" class="link" data-open-item="${r.id}">${esc(r.title)} (${yearRange(r)})</button></li>`).join('')}</ul>`
-        : ''
+    ${related.length
+      ? `<h3>Appears in</h3><ul>${related.map((r) => `<li><button type="button" class="link" data-open-item="${r.id}">${esc(r.title)} (${yearRange(r)})</button></li>`).join('')}</ul>`
+      : ''
     }
     ${sourceList('Sources', [...f.sources, ...p.sources])}`;
 }
@@ -228,6 +226,34 @@ function sourceList(heading: string, sources: Source[], small = false): string {
       <p class="font-semibold">${heading}</p>
       <ul class="sources">${unique.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
     </div>`;
+}
+
+// The Political Shaping essay, laid out for reading: the opening paragraph (the
+// precedents) as a lead, and the first sentence of each later paragraph in bold
+// so the argument can be skimmed.
+function essay(markdown: string): string {
+  const [first, ...rest] = paragraphs(markdown);
+  if (!rest.length) return md(markdown);
+  const body = rest.map((p) => {
+    const [topic, ...more] = splitSentences(p);
+    return `<p><strong class="topic">${mdInline(topic.trim())}</strong> ${mdInline(more.join('').trim())}</p>`;
+  });
+  return `<p class="lede">${mdInline(first)}</p>${body.join('')}`;
+}
+
+// A person's summary: each point in their life on its own line (the content
+// file separates them with blank lines).
+function personSummary(summary: string): string {
+  return `<div class="person-story">${paragraphs(summary).map((p) => `<p>${mdInline(p)}</p>`).join('')}</div>`;
+}
+
+const paragraphs = (text: string) => text.trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+// Split a paragraph into sentences, keeping each one's trailing space. A sentence
+// ends at . ! or ? after a lowercase letter, a digit, a closing mark or an
+// all-caps word like "US", so "U.S." and "Franklin D. Roosevelt" don't end it.
+function splitSentences(text: string): string[] {
+  return text.match(/[\s\S]+?(?:(?:[a-z0-9)"'\u201d]|\b[A-Z]{2,})[.!?](?:\s+|$)|$)/g)?.filter((s) => s) ?? [text];
 }
 
 function initials(name: string): string {

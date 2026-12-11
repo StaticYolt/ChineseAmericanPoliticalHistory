@@ -3,12 +3,12 @@
 //   #/                     map at the first year
 //   #/1882                 map at 1882
 //   #/1882/exclusion-act   map at 1882 with that item's overlay open
-//   #/list  #/argument  #/sources
+//   #/list  #/closing  #/sources   (#/argument, the old name, opens #/closing)
 import { DEFAULT_TAB, type OverlayTab } from './types';
 import { CURRENT_YEAR, FIRST_YEAR } from './content/eras';
 import { itemById } from './content';
 
-export type View = 'map' | 'list' | 'argument' | 'sources';
+export type View = 'map' | 'list' | 'closing' | 'sources';
 
 export interface AppState {
   view: View;
@@ -35,7 +35,8 @@ function toHash(s: AppState): string {
 
 function fromHash(hash: string): Partial<AppState> {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  if (parts[0] === 'list' || parts[0] === 'argument' || parts[0] === 'sources') {
+  if (parts[0] === 'argument') parts[0] = 'closing';
+  if (parts[0] === 'list' || parts[0] === 'closing' || parts[0] === 'sources') {
     return { view: parts[0], selectedId: null };
   }
   const year = Number(parts[0]);

@@ -45,10 +45,10 @@ The five example items (three turning points, one fact, one figure) are there so
 | `src/content/statehood.ts` | Year each state joined; earlier years draw it as a territory |
 | `src/types.ts` | The content model |
 | `src/styles.css` | Colors (`@theme` block at the top), marker shapes and sizes, layout |
-| `index.html` | Page structure, intro text, and the **My argument** essay |
+| `index.html` | Page structure, intro text, and the **Closing remarks** |
 | `src/map.ts` | Draws the map and places markers |
 | `src/slider.ts` | Slider, era bands, ticks, play and previous/next |
-| `src/overlay.ts` | The panel with the Story / People / Generations / Media bookmarks |
+| `src/overlay.ts` | The panel with the Political Shaping / What happened ↗ / People / Media bookmarks |
 | `src/views.ts` | List and Sources pages (built automatically from the content) |
 | `src/state.ts` | Current year, open item and view, kept in sync with the URL |
 
@@ -60,7 +60,7 @@ Every view has a link you can share or put in a paper:
 
 - `#/1882` opens the map at 1882
 - `#/1892/geary-act` opens the map at 1892 with that item open
-- `#/list`, `#/argument`, `#/sources`
+- `#/list`, `#/closing`, `#/sources`
 
 ## Publish on GitHub Pages
 

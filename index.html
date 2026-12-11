@@ -5,49 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chinese American Political Identity: A Timeline Map</title>
     <meta name="description" content="An interactive map of how Chinese American political identity took shape, from the 1848 Gold Rush to today." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' fill='%23c2362b'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='4' width='20' height='26' rx='3' fill='%231f4aa8'/%3E%3Crect x='6' y='2' width='20' height='25' rx='3' fill='%23fbfbf8' stroke='%23c6d0e6'/%3E%3Ctext x='16' y='21' font-size='16' text-anchor='middle' font-family='serif' font-weight='700' fill='%23b3261e'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#1f4aa8" />
   </head>
   <body class="min-h-screen bg-paper text-ink antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
 
-    <header class="border-b border-rule bg-white">
+    <header class="site-header">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-        <a href="#/" class="font-semibold leading-tight" data-nav="map">Chinese American Political Identity</a>
+        <a href="#/" class="brand leading-tight" data-nav="map"><span class="tile logo-tile" aria-hidden="true">中</span>Chinese American Political Identity</a>
         <nav aria-label="Main">
-          <ul class="flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
+          <ul class="flex flex-wrap gap-x-6 gap-y-1 text-[0.95rem]">
             <li><a href="#/" data-nav="map" class="nav-link">Map</a></li>
             <li><a href="#/list" data-nav="list" class="nav-link">List</a></li>
-            <li><a href="#/argument" data-nav="argument" class="nav-link">My argument</a></li>
+            <li><a href="#/closing" data-nav="closing" class="nav-link">Closing remarks</a></li>
             <li><a href="#/sources" data-nav="sources" class="nav-link">Sources</a></li>
           </ul>
         </nav>
       </div>
     </header>
+    <div class="fret" aria-hidden="true"></div>
 
     <div id="content-problems" class="hidden bg-red-700 px-4 py-2 text-sm text-white"></div>
 
     <main id="main">
       <!-- Map view -->
-      <section id="view-map" class="mx-auto max-w-6xl px-4 pt-4 pb-8" aria-label="Timeline map">
+      <section id="view-map" class="mx-auto max-w-6xl px-4 pt-5 pb-10" aria-label="Timeline map">
         <div class="map-width mx-auto">
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-hidden="true">
-            <p class="text-4xl font-bold tabular-nums tracking-tight" id="banner-year">1848</p>
-            <p class="text-xl font-semibold" id="banner-era"></p>
+            <p class="display text-5xl font-semibold tabular-nums text-ink" id="banner-year">1848</p>
+            <p class="display text-2xl text-cobalt" id="banner-era"></p>
           </div>
           <p class="mt-1 min-h-[1.5em] max-w-prose text-muted" id="banner-summary"></p>
 
           <div class="relative mt-3">
-            <div id="map" class="rounded-lg bg-white"></div>
+            <div id="map" class="porcelain"></div>
             <aside id="overlay" class="overlay" hidden aria-labelledby="overlay-title"></aside>
           </div>
 
-          <div id="slider" class="mt-4"></div>
+          <div id="slider" class="mt-5"></div>
 
           <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted" aria-hidden="true">
             <span class="legend" data-type="turning-point"><span class="marker-shape static-shape"></span>Turning point</span>
             <span class="legend" data-type="turning-point" data-past><span class="marker-shape static-shape"></span>Earlier turning point</span>
             <span class="legend" data-type="figure"><span class="marker-shape static-shape"></span>Important figure</span>
-            <span class="legend" data-type="fact"><span class="marker-shape static-shape"></span>fact</span>
+            <span class="legend" data-type="fact"><span class="marker-shape static-shape"></span>Fact</span>
             <span class="legend"><span class="territory-swatch"></span>Not yet a state</span>
           </p>
         </div>
@@ -59,13 +61,19 @@
         <div id="list"></div>
       </section>
 
-      <!-- My argument (write your closing essay here) -->
-      <section id="view-argument" class="mx-auto max-w-3xl px-4 py-8" hidden>
-        <h1 class="text-3xl font-semibold">How much does political identity shape Chinese American identity?</h1>
-        <div class="prose-body mt-6">
-          <p class="text-muted">TODO: write the closing essay here. Each turning point below links back to the map, so you can point to evidence.</p>
-          <h2>The turning points</h2>
-          <ul id="argument-links"></ul>
+      <!-- Closing remarks -->
+      <section id="view-closing" class="mx-auto max-w-3xl px-4 py-8" hidden>
+        <h1 class="text-3xl font-semibold">Closing remarks</h1>
+        <p class="display mt-2 text-xl text-cobalt">How much does political identity shape Chinese American identity?</p>
+        <div class="prose-body essay mt-6">
+          <p>Chinese Americans have clearly been through persecution, segregation, and injustice. This persevering group started from an exploited immigrant group where even their environment was against them. Even worse came when the Exclusion Act of 1882 where this group shouldered even more costs while having their benefits and future of citizenship taken away. WWII was able to change this narrative from enemy to friend that was brought into doubt when the Cold war occurred and China was once again branded an enemy. Asian hate crimes continued and has even lowered even until today.</p>
+          <p>But today, or recently in 2026, there has been a killing of Jie Cai Liang. Otherwise known as Jacky Liang, a 42 year old Chinese citizen and a chef, was attacked, and killed by three adolescents on the New York City Subway. One who was aged 12 ends the life of Jacky by stomping on his head. Not just Chinese but Asian Americans rallied to support his family to resound the statement that racism is still prevalent. There will be more on this story below.</p>
+          <p>Read more: <a href="https://en.wikipedia.org/wiki/Killing_of_Jacky_Jie_Cai_Liang" target="_blank" rel="noopener" class="ext-link"><span class="ext-link-text">Killing of Jacky Jie Cai Liang, Wikipedia</span> <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+          <p>The distinction between the struggle of Chinese Americans and many other ethnic groups is a question that is still evolving today. As for what it looks like it was in the past is still an open question I will leave you with. Thank you for interacting with the website, I hope you’ve learned something useful along the way.</p>
+        </div>
+        <div class="prose-body mt-10 border-t border-rule pt-6">
+          <h2>Revisit the turning points</h2>
+          <ul id="closing-links"></ul>
         </div>
       </section>
 

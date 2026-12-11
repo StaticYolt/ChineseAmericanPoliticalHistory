@@ -1,5 +1,5 @@
 // The non-map views: List (every item as a timeline) and Sources (built from
-// every source in the content files). The argument page is plain HTML in index.html.
+// every source in the content files). The closing remarks page is plain HTML in index.html.
 import { items, turningPoints, yearRange } from './content';
 import { eras } from './content/eras';
 import type { MapItem, Source } from './types';
@@ -25,7 +25,7 @@ export function renderList(el: HTMLElement) {
 
 function listItem(item: MapItem): string {
   const summary =
-    item.type === 'turning-point' ? firstSentence(item.whatHappened) : item.type === 'fact' ? firstSentence(item.body) : item.person.role;
+    item.type === 'turning-point' ? firstSentence(item.politicalImpact) : item.type === 'fact' ? firstSentence(item.body) : item.person.role;
   return `
     <li class="list-row" data-type="${item.type}">
       <span class="marker-shape static-shape" aria-hidden="true"></span>
@@ -87,7 +87,7 @@ export function renderSources(el: HTMLElement) {
     </section>`;
 }
 
-export function renderArgumentLinks(el: HTMLElement) {
+export function renderClosingLinks(el: HTMLElement) {
   el.innerHTML = turningPoints
     .map((tp) => `<li><a href="#/${tp.start}/${tp.id}">${esc(tp.title)}</a> <span class="text-muted">(${yearRange(tp)})</span></li>`)
     .join('');
